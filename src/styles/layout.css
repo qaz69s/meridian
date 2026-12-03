@@ -1,0 +1,149 @@
+/* ===========================================================
+   layout.css —— 桌面侧边导航 / 移动端底部药丸导航 / 响应式框架
+   =========================================================== */
+
+.app-shell{
+  position:relative; min-height:100vh; z-index:1;
+}
+
+/* 桌面：左侧导航栏 + 右侧内容 */
+.desk-layout{
+  display:grid;
+  grid-template-columns: 220px minmax(0,1fr);
+  min-height:100vh;
+}
+
+.sidebar{
+  padding:22px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+.sidebar .brand{
+  display:flex; align-items:center; gap:10px;
+  font-size:19px; font-weight:800;
+  margin:4px 8px 18px;
+}
+.brand .logo{ flex:none; border-radius:9px; box-shadow:var(--shadow), 0 0 0 1px var(--line-light); }
+.brand .logo .logo-glass{ fill:var(--card2); stroke:rgba(255,255,255,.55); stroke-width:1; }
+.theme-dark .brand .logo .logo-glass{ stroke:rgba(255,255,255,.08); }
+.brand .logo .logo-node{ fill:var(--dl); stroke:var(--card-solid); stroke-width:1.6; }
+.brand .brand-text{ display:flex; align-items:baseline; gap:7px; line-height:1; }
+.brand .brand-text b{ font-weight:800; letter-spacing:2px; }
+.brand .brand-text small{ font-size:11.5px; font-weight:600; color:var(--mute); letter-spacing:1.4px; text-transform:uppercase; }
+.sidebar nav{ position:relative; display:flex; flex-direction:column; gap:4px; }
+.sidebar .nav-ind{
+  position:absolute; top:0; left:0; border-radius:99px; background:var(--navon); pointer-events:none;
+  transition: transform .34s cubic-bezier(.3,.9,.3,1), height .34s, width .34s, opacity .2s;
+}
+.sidebar .navlink{
+  position:relative;
+  display:flex; align-items:center; gap:10px;
+  padding:11px 14px; border-radius:99px;
+  color:var(--mute); font-weight:500;
+  transition: background .15s ease, color .15s ease;
+  min-height:44px;
+}
+.sidebar .navlink:hover:not(.on){ background:var(--btn); }
+.sidebar .navlink.on{ color:var(--dl); }
+.sidebar .navlink svg{ width:18px; height:18px; flex:none; }
+.sidebar .side-foot{ margin-top:auto; padding:10px 8px; color:var(--mute); font-size:12px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.side-theme{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; margin-left:-4px; border-radius:99px; color:var(--ink); font-weight:600; font-size:13px; background:var(--btn); transition:background .15s; }
+.side-theme:hover{ background:var(--btn-hover); }
+.theme-toggle .theme-ico{ display:inline-flex; }
+
+.content{
+  padding:24px 28px 40px;
+  min-width:0;
+}
+
+.page-head{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:18px; gap:12px; flex-wrap:wrap;
+}
+.page-head h1{ font-size:28px; font-weight:800; margin:0; }
+.page-head .head-actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+/* 移动端：隐藏桌面布局，使用底部导航 */
+.mobile-layout{ display:none; }
+
+@media (max-width: 900px){
+  .desk-layout{ display:none; }
+  .mobile-layout{
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .mobile-content{
+    flex:1; padding:14px 14px 90px; min-width:0; overflow-x:hidden;
+  }
+  .mobile-top{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 4px 14px;
+  }
+  .mobile-top .brand{ display:flex; align-items:center; gap:8px; font-size:17px; font-weight:800; }
+  .mobile-top .brand .logo{ border-radius:8px; }
+  .mobile-top .top-actions{ display:flex; gap:14px; }
+
+  /* 5 项药丸导航：仪表盘 / 代理 / 连接 / 规则 / 更多（更多内收日志、配置） */
+  .bottom-nav{
+    isolation:isolate;
+    position:fixed; left:0; right:0; bottom:0; z-index:5;
+    display:grid; grid-template-columns:repeat(5,1fr);
+    padding:8px 6px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card2);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border-top:1px solid var(--line-light);
+  }
+  .bottom-nav a, .bottom-nav button{
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    color:var(--mute); font-size:11px; padding:4px 0;
+    min-height:44px; justify-content:center;
+  }
+  .bottom-nav a .pill-ico, .bottom-nav button .pill-ico{
+    width:48px; height:30px; border-radius:99px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .bottom-nav a svg, .bottom-nav button svg{ width:18px; height:18px; }
+  .bottom-nav a.on, .bottom-nav button.on{ color:var(--ink); font-weight:600; }
+  .bottom-nav a.on .pill-ico, .bottom-nav button.on .pill-ico{ color:var(--dl); }
+  .bottom-nav .pill-ico{ transition: color .25s ease, transform .25s cubic-bezier(.3,1.4,.5,1); }
+  .bottom-nav .on .pill-ico{ transform:translateY(-1px); }
+  .bottom-nav a, .bottom-nav button{ position:relative; z-index:1; transition: color .25s ease; }
+  /* 滑动药丸 */
+  .bottom-nav .pill-ind{
+    position:absolute; top:0; left:0; z-index:0; border-radius:99px; background:var(--navon); pointer-events:none;
+    transition: transform .36s cubic-bezier(.3,1.25,.4,1), opacity .2s;
+  }
+}
+
+/* 390px 宽度不横向滚动的通用保护 */
+.content, .mobile-content{
+  max-width:100%;
+}
+img, svg{ max-width:100%; }
+
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:700px){
+  .grid-2{ grid-template-columns:1fr 1fr; }
+  .grid-4{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:420px){
+  .grid-2{ grid-template-columns:1fr; }
+}
+
+.stack{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+.row{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  padding:14px 20px; min-width:0;
+}
+.row.compact{ padding:12px 16px; }
+.sp{ flex:1; }
+
+@media (max-width:480px){
+  .content{ padding:14px 12px 90px; }
+  .row{ padding:12px 14px; gap:8px; }
+  .page-head h1{ font-size:24px; }
+}

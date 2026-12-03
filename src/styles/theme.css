@@ -1,0 +1,144 @@
+/* ===========================================================
+   theme.css —— 主题变量与色块背景（视觉基调沿用 mihomo_light_v6.html）
+   =========================================================== */
+
+:root{
+  color-scheme: light dark;
+}
+
+/* ---------- 明亮主题（默认） ---------- */
+html, .theme-light{
+  --bg:#eef3fb;
+  --card:rgba(255,255,255,.62);
+  --card2:rgba(255,255,255,.85);
+  --card-solid:#ffffff;
+  --ink:#101418;
+  --mute:#5b6570;
+  --seg:rgba(0,0,0,.06);
+  --segon:#ffffff;
+  --btn:rgba(0,0,0,.07);
+  --btn-hover:rgba(0,0,0,.12);
+  --line:rgba(0,0,0,.14);
+  --line-light:rgba(0,0,0,.08);
+  --navon:rgba(60,130,255,.18);
+  --dl:#1a73e8;
+  --ul:#f59e0b;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --c1:#f7df7a;
+  --c2:#9cc3f2;
+  --c3:#f4a6c0;
+  --c4:#bfe6c4;
+  --dlbg:rgba(200,220,250,.55);
+  --shadow: 0 1px 4px rgba(0,0,0,.12);
+  --overlay: rgba(10,12,18,.46);
+  --input-bg: rgba(255,255,255,.7);
+  --scroll-thumb: rgba(0,0,0,.18);
+  --segon-ink:var(--ink);
+  --btn-disabled-ink: rgba(16,20,24,.38);
+}
+
+/* ---------- 暗色主题 ---------- */
+.theme-dark{
+  --bg:#0c0e13;
+  --card:rgba(22,25,33,.72);
+  --card2:rgba(34,38,49,.9);
+  --card-solid:#1b1e27;
+  --ink:#f1f3f6;
+  --mute:#9aa3ae;
+  --seg:rgba(255,255,255,.08);
+  --segon:rgba(59,139,255,.24);
+  --segon-ink:#d6e6ff;
+  --btn:rgba(255,255,255,.09);
+  --btn-hover:rgba(255,255,255,.16);
+  --line:rgba(255,255,255,.18);
+  --line-light:rgba(255,255,255,.1);
+  --navon:rgba(60,130,255,.28);
+  --dl:#4c94ff;
+  --ul:#f59e0b;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#f87171;
+  --c1:#3b2f7a;
+  --c2:#14407a;
+  --c3:#5a1f45;
+  --c4:#0e4a3e;
+  --dlbg:rgba(30,50,90,.55);
+  --shadow: 0 1px 4px rgba(0,0,0,.4);
+  --overlay: rgba(0,0,0,.6);
+  --input-bg: rgba(255,255,255,.06);
+  --scroll-thumb: rgba(255,255,255,.18);
+  --btn-disabled-ink: rgba(241,243,246,.38);
+}
+
+*{ box-sizing:border-box; }
+html,body,#root{ margin:0; padding:0; height:100%; }
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans SC','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:14px;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x:hidden;
+}
+
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; font-size:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+input,select,textarea{ font-family:inherit; font-size:inherit; color:inherit; }
+
+::selection{ background:var(--navon); }
+
+*::-webkit-scrollbar{ width:8px; height:8px; }
+*::-webkit-scrollbar-thumb{ background:var(--scroll-thumb); border-radius:99px; }
+*::-webkit-scrollbar-track{ background:transparent; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 色块背景（固定在视口，不跟随滚动） */
+.app-bg{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+.app-bg i{ position:absolute; display:block; }
+.app-bg .s1{ width:46%; aspect-ratio:1; border-radius:50%; background:var(--c1); top:-4%; right:-6%; opacity:.9; }
+.app-bg .s2{ width:50%; aspect-ratio:1; border-radius:50%; background:var(--c2); bottom:-14%; left:-14%; opacity:.9; }
+.app-bg .s3{ width:14%; height:160%; background:var(--c3); transform:rotate(38deg); top:-30%; right:20%; opacity:.7; }
+.app-bg .s4{ width:30%; aspect-ratio:1; border-radius:50%; background:var(--c4); bottom:-4%; right:-10%; opacity:.85; }
+
+.card{
+  position:relative;
+  background:var(--card);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.25);
+}
+.theme-dark .card{
+  border-color:rgba(255,255,255,.07);
+  /* 顶部 1px 高光 + 柔和投影，暗色下让卡片边缘更清晰 */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 28px rgba(0,0,0,.28);
+}
+
+/* 暗色背景：色块换成低饱和冷色调并大半径模糊，作为柔和光晕而不是实色块，
+   避免半透明卡片后方颜色发浑、影响文字可读性 */
+.theme-dark .app-bg i{ filter:blur(80px); }
+.theme-dark .app-bg .s1{ opacity:.55; }
+.theme-dark .app-bg .s2{ opacity:.6; }
+.theme-dark .app-bg .s3{ opacity:.35; }
+.theme-dark .app-bg .s4{ opacity:.5; }
+
+.card-solid{
+  background:var(--card-solid);
+  border-radius:20px;
+  border:1px solid var(--line-light);
+}
+
+.hidden{ display:none !important; }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.tap{ min-height:40px; min-width:40px; display:inline-flex; align-items:center; justify-content:center; }

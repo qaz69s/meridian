@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    :root{ --bg:#eef3fb; --c1:#f7df7a; --c2:#9cc3f2; --c3:#f4a6c0; --c4:#bfe6c4; --glass:rgba(255,255,255,.85); --rim:rgba(255,255,255,.55); --ink:#101418; --dl:#1a73e8; --solid:#fff; }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0c0e13; --c1:#3b2f7a; --c2:#14407a; --c3:#5a1f45; --c4:#0e4a3e; --glass:rgba(34,38,49,.9); --rim:rgba(255,255,255,.08); --ink:#f1f3f6; --dl:#4c94ff; --solid:#1b1e27; }
+    }
+    .bg{fill:var(--bg)} .c1{fill:var(--c1)} .c2{fill:var(--c2)} .c3{fill:var(--c3)} .c4{fill:var(--c4)}
+    .glass{fill:var(--glass);stroke:var(--rim);stroke-width:1}
+    .globe{fill:none;stroke:var(--ink);stroke-linecap:round}
+    .node{fill:var(--dl);stroke:var(--solid);stroke-width:1.6}
+  </style>
+  <defs><clipPath id="r"><rect width="64" height="64" rx="16"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect class="bg" width="64" height="64"/>
+    <circle class="c1" cx="54" cy="8" r="22" opacity=".95"/>
+    <circle class="c2" cx="6" cy="60" r="24" opacity=".95"/>
+    <rect class="c3" x="36.5" y="-40" width="7" height="120" transform="rotate(-38 40 4)" opacity=".75"/>
+    <circle class="c4" cx="62" cy="60" r="13" opacity=".95"/>
+  </g>
+  <circle class="glass" cx="32" cy="32" r="19.5"/>
+  <g class="globe">
+    <circle cx="32" cy="32" r="11.5" stroke-width="2.6"/>
+    <ellipse cx="32" cy="32" rx="5" ry="11.5" stroke-width="2" stroke-opacity=".7"/>
+    <path d="M20.5 32h23" stroke-width="1.8" stroke-opacity=".35"/>
+  </g>
+  <circle class="node" cx="40.1" cy="23.9" r="3.1"/>
+</svg>

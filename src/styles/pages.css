@@ -1,0 +1,88 @@
+/* ===========================================================
+   pages.css —— 页面级样式（活动/观测/路由/设置）
+   =========================================================== */
+
+.tabs{ position:relative; display:flex; gap:30px; border-bottom:1px solid var(--line); margin-bottom:18px; overflow-x:auto; }
+.tabs button{ padding:6px 4px 12px; font-weight:500; color:var(--mute); white-space:nowrap; min-height:40px; transition:color .2s; }
+.tabs button.on{ font-weight:600; color:var(--ink); }
+.tabs .tabs-ind{
+  position:absolute; left:0; bottom:0; top:auto !important; height:3px; border-radius:3px; background:var(--ink);
+  transition: transform .32s cubic-bezier(.3,.9,.3,1), width .32s cubic-bezier(.3,.9,.3,1), opacity .2s;
+}
+
+/* ---------- 活动页 ---------- */
+.run-indicator{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.run-indicator .sub{ color:var(--mute); font-size:12.5px; }
+
+/* ---------- 观测页 ---------- */
+.observe-toolbar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.conn-table{ width:100%; border-collapse:collapse; font-size:12.8px; min-width:760px; }
+.conn-table th{ text-align:left; color:var(--mute); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--card2); white-space:nowrap; }
+.conn-table td{ padding:9px 12px; border-bottom:1px solid var(--line-light); white-space:nowrap; max-width:220px; overflow:hidden; text-overflow:ellipsis; }
+.conn-table tr:hover td{ background:var(--btn); }
+.conn-table .chain-chip{ display:inline-flex; gap:4px; flex-wrap:wrap; }
+.conn-table .chain-chip span{ background:var(--btn); border-radius:8px; padding:2px 6px; font-size:11px; }
+.close-btn{ color:var(--bad); min-height:32px; min-width:32px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+.close-btn:hover{ background:rgba(239,68,68,.12); }
+
+.log-console{
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size:12.5px;
+  max-height:52vh; overflow-y:auto; padding:6px 4px;
+}
+.log-line{ display:flex; gap:10px; padding:6px 10px; border-radius:8px; align-items:flex-start; }
+.log-line:hover{ background:var(--btn); }
+.log-line .time{ color:var(--mute); flex:none; }
+.log-line .payload{ word-break:break-all; min-width:0; flex:1; }
+
+/* ---------- 路由页 ---------- */
+.group-card{ margin-bottom:14px; }
+.group-head{ display:flex; align-items:center; gap:10px; padding:16px 20px 6px; flex-wrap:wrap; }
+.group-head .gname{ font-weight:800; font-size:15.5px; }
+.group-head .gtype{ font-size:11.5px; color:var(--mute); background:var(--btn); padding:2px 8px; border-radius:7px; }
+.group-body{ padding:10px 16px 16px; }
+
+.rule-table{ width:100%; border-collapse:collapse; font-size:12.8px; min-width:600px; }
+.rule-table th{ text-align:left; color:var(--mute); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.rule-table td{ padding:9px 12px; border-bottom:1px solid var(--line-light); }
+
+.provider-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:14px 18px; }
+.provider-row .pname{ font-weight:700; }
+.provider-row .pmeta{ color:var(--mute); font-size:12px; }
+
+/* ---------- 设置页 ---------- */
+.settings-section{ margin-bottom:16px; }
+.settings-section h3{ font-size:14.5px; font-weight:800; margin:0 0 10px; padding:0 4px; }
+.danger-row{ border:1px solid rgba(239,68,68,.3); }
+
+.version-info{ display:flex; flex-wrap:wrap; gap:18px; color:var(--mute); font-size:13px; }
+.version-info b{ color:var(--ink); font-weight:700; }
+
+/* ---------- 连接向导首次弹窗 ---------- */
+.wizard-steps{ display:flex; gap:6px; margin-bottom:14px; }
+.wizard-steps span{ flex:1; height:4px; border-radius:99px; background:var(--btn); }
+.wizard-steps span.on{ background:var(--dl); }
+
+/* ---------- 仪表盘控制行（标题 + 控件 + 应用） ---------- */
+.ctl-row .ctl-title{ display:flex; flex-direction:column; gap:2px; font-size:17px; font-weight:800; margin-right:4px; }
+.ctl-row .ctl-title b{ font-size:17px; font-weight:800; }
+.ctl-row .ctl-hint{ font-size:12px; font-weight:500; color:var(--mute); }
+.ctl-row .ctl-select{ min-width:180px; }
+.ctl-row.inactive .ctl-body{ opacity:.6; }
+@media (max-width:480px){
+  /* 窄屏：标题与「应用」同一行，控件整行铺满在下方 */
+  .ctl-row .sp{ display:none; }
+  .ctl-row .ctl-body{ order:3; flex-basis:100%; min-width:0; }
+  .ctl-row .ctl-body .seg{ flex-wrap:nowrap; }
+  .ctl-row .ctl-body .seg button{ flex:1; }
+  .ctl-row .apply-btn{ order:2; padding:8px 16px; min-height:36px; }
+}
+
+/* ---------- 窄屏节点卡片：两列 + 紧凑 ---------- */
+@media (max-width:480px){
+  .node-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  .node-chip{ padding:10px 12px; gap:4px; min-height:0; border-radius:14px; }
+  .group-head{ padding:14px 14px 4px; }
+  .group-body{ padding:8px 10px 12px; }
+}
+
+.load-more{ display:flex; justify-content:center; padding:14px; }
