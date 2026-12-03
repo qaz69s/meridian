@@ -234,3 +234,12 @@ external-controller-cors:
 - 移动端「更多」改为底部抽屉；弹窗、抽屉、Toast 都有离场动画。
 - 按压缩放、卡片悬停浮起、「应用」按钮激活轻弹、节点选中回弹、测速图标旋转与组卡片扫光、延迟徽章弹入、运行状态呼吸光环、新连接/日志行淡入、背景色块缓慢漂移、角标节点光点轻呼吸。
 - 系统开启「减少动态效果」时全部关闭。
+
+## 在线版（GitHub Pages）
+
+推送到 `main` 后由 `.github/workflows/deploy.yml` 自动构建并发布到 https://qaz69s.github.io/meridian/ 。
+
+在线版走 HTTPS，连接控制器时请注意：
+- `http://127.0.0.1:9090`（本机）在 Chrome / Edge / Firefox 中可直接连接（Chrome 可能弹出「允许访问本地网络」，点允许）；Safari 会拦截。
+- 局域网的 `http://192.168.x.x:9090` 会被浏览器当作「混合内容」拦截。可以给控制器配 TLS（mihomo 的 `external-controller-tls`），或者把本面板作为 `external-ui` 由 mihomo 自己托管（同源访问，没有这个限制）。
+- 控制器需允许跨域：mihomo 默认允许；如配置了 `external-controller-cors`，请把 `https://qaz69s.github.io` 加进 `allow-origins`。
