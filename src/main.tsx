@@ -17,3 +17,12 @@ ReactDOM.createRoot(rootEl).render(
     <App />
   </React.StrictMode>
 )
+
+// PWA：生产环境注册 service worker（可安装到桌面、离线也能打开界面）
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* 不支持或非安全上下文时静默跳过 */
+    })
+  })
+}

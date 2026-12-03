@@ -1,3 +1,4 @@
+import { useLiveStore } from '@/stores/liveStore'
 import { useEffect, useMemo, useState } from 'react'
 import { useConfigsQuery, useProxiesQuery, useSelectProxy, useVersionQuery } from '@/hooks/useMihomoQueries'
 import { useTween } from '@/hooks/useTween'
@@ -97,7 +98,9 @@ export default function DashboardPage() {
   const globalDirty = pendingGlobal !== str(globalGroup?.now, '') && !!pendingGlobal
 
   const online = !demoMode && !!config.baseUrl && !versionQuery.isError
-  const connected = demoMode || (online && !versionQuery.isError && versionQuery.data !== undefined)
+  const link = useLiveStore((s) => s.link)
+  const reconnecting = !demoMode && link === 'down'
+  const connected = demoMode || (online && !reconnecting && !versionQuery.isError && versionQuery.data !== undefined)
 
   const downHistory = useMemo(() => traffic.history.map((h) => h.down), [traffic.history])
   const upHistory = useMemo(() => traffic.history.map((h) => h.up), [traffic.history])
@@ -156,8 +159,8 @@ export default function DashboardPage() {
         </div>
 
         <div className="card row">
-          <span className={`dot ${connected ? 'ok live' : 'bad'}`} />
-          <b style={{ fontWeight: 800 }}>{connected ? '运行中' : '未连接'}</b>
+          <span className={`dot ${connected ? 'ok live' : reconnecting ? 'warn live' : 'bad'}`} />
+          <b style={{ fontWeight: 800 }}>{connected ? '运行中' : reconnecting ? '重连中…' : '未连接'}</b>
           <span className="sp" />
           <span className="run-indicator sub">
             内核版本：{str(versionQuery.data?.version, demoMode ? '演示版本' : '--')}

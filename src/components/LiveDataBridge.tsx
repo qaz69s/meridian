@@ -22,7 +22,7 @@ export default function LiveDataBridge() {
     useLiveStore.getState().reset()
   }, [config.baseUrl, demoMode])
 
-  useWsSubscription<TrafficTick>({
+  const { status: trafficStatus } = useWsSubscription<TrafficTick>({
     path: '/traffic',
     demoIntervalMs: 1000,
     demoGenerator: () => (lastDemo.current = randomTraffic(lastDemo.current.down, lastDemo.current.up)),
@@ -60,6 +60,23 @@ export default function LiveDataBridge() {
     onData: (d) =>
       s.pushLog({ id: uid(), time: Date.now(), type: str(d?.type, 'info'), payload: str(d?.payload) }),
   })
+
+  // 把通道状态汇总到 store：连上过之后再断开记为 down，界面据此显示「正在重连」
+  const everOpen = useRef(false)
+  useEffect(() => {
+    everOpen.current = false
+  }, [config.baseUrl, demoMode])
+  useEffect(() => {
+    const st = useLiveStore.getState()
+    if (trafficStatus === 'open') {
+      everOpen.current = true
+      st.setLink('open')
+    } else if (trafficStatus === 'idle') {
+      st.setLink('idle')
+    } else {
+      st.setLink(everOpen.current ? 'down' : 'connecting')
+    }
+  }, [trafficStatus])
 
   return null
 }

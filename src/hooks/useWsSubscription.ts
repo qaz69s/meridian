@@ -50,14 +50,21 @@ export function useWsSubscription<T>({
     if (demoMode) {
       setStatus('open')
       if (!demoGeneratorRef.current) return
-      const timer = setInterval(() => {
+      const tick = () => {
         const generator = demoGeneratorRef.current
         if (!generator) return
         const data = generator()
         setLastMessage(data)
         onDataRef.current?.(data)
-      }, demoIntervalMs)
-      return () => clearInterval(timer)
+      }
+      // 先立即推一帧，页面不必空等一个周期；连接列表再补一帧让速率差分立刻有值
+      tick()
+      const warm = setTimeout(tick, 400)
+      const timer = setInterval(tick, demoIntervalMs)
+      return () => {
+        clearTimeout(warm)
+        clearInterval(timer)
+      }
     }
 
     if (!config.baseUrl) {

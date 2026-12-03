@@ -154,7 +154,7 @@ function randomConn(): ConnectionItem {
     upload: Math.floor(Math.random() * 500000),
     download: Math.floor(Math.random() * 5000000),
     start: new Date(Date.now() - Math.floor(Math.random() * 600_000)).toISOString(),
-    chains: ['🚀 节点选择', demoNodeNames[demoConnCounter % demoNodeNames.length]],
+    chains: [demoNodeNames[demoConnCounter % demoNodeNames.length], '🚀 节点选择'],
     rule: 'DOMAIN-SUFFIX',
     rulePayload: host,
   }

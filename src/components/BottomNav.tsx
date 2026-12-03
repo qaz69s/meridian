@@ -4,6 +4,7 @@ import { MORE_NAV_ITEMS, PRIMARY_NAV_ITEMS } from './navItems'
 import { MoreHorizontal, X } from './icons'
 import Presence from './Presence'
 import { useLeaving } from './presenceContext'
+import { useBackClose } from '@/hooks/useBackClose'
 import { useSlidingIndicator } from '@/hooks/useSlidingIndicator'
 import { preloadPage } from '@/pages/routes'
 
@@ -56,6 +57,7 @@ export default function BottomNav() {
 
 function MoreSheet({ onClose }: { onClose: () => void }) {
   const leaving = useLeaving()
+  useBackClose(!leaving, onClose)
   return (
     <div
       className={`modal-mask sheet-mask${leaving ? ' leaving' : ''}`}
@@ -71,7 +73,7 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
         </div>
         <div className="stack">
           {MORE_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} className="card row" style={{ textDecoration: 'none' }} onClick={onClose}>
+            <NavLink key={to} to={to} replace className="card row" style={{ textDecoration: 'none' }} onClick={onClose}>
               <Icon size={18} />
               <b style={{ fontWeight: 600 }}>{label}</b>
             </NavLink>

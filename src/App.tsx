@@ -6,6 +6,7 @@ import { useServerStore } from '@/stores/serverStore'
 import { createQueryClient } from '@/api/queryClient'
 import AppLayout from '@/components/AppLayout'
 import ToastHost from '@/components/ToastHost'
+import LinkBanner from '@/components/LinkBanner'
 import ConnectWizard from '@/components/ConnectWizard'
 import LiveDataBridge from '@/components/LiveDataBridge'
 import Presence from '@/components/Presence'
@@ -53,6 +54,7 @@ export default function App() {
             </Suspense>
           </AppLayout>
           <ToastHost />
+          <LinkBanner />
           <Presence when={wizardOpen}>
             <ConnectWizard onClose={() => setWizardOpen(false)} />
           </Presence>

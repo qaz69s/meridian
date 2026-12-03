@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown, Check, X } from './icons'
 import Presence from './Presence'
+import { useBackClose } from '@/hooks/useBackClose'
 import { useLeaving } from './presenceContext'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 
@@ -143,6 +144,7 @@ function OptionList(props: ListProps) {
 
 function SheetList({ title, ...props }: ListProps & { title: string }) {
   const leaving = useLeaving()
+  useBackClose(!leaving, props.onClose)
   useEscape(props.onClose)
   // 挂到 body：卡片带 backdrop-filter，会让内部 position:fixed 被限制在卡片里
   return createPortal(

@@ -5,6 +5,9 @@
  */
 import { toWsUrl } from '@/stores/serverStore'
 
+/** 派发此事件可让所有实时连接立即重连 */
+export const WS_RECONNECT_EVENT = 'meridian:ws-reconnect'
+
 export type WsStatus = 'idle' | 'connecting' | 'open' | 'closed' | 'error'
 
 export interface WsHandlers<T> {
@@ -85,11 +88,30 @@ export function connectWs<T = unknown>(
     }
   }
 
+  /**
+   * 立即重连：手机锁屏/切后台后连接常被系统掐断，回到前台、网络恢复或用户点「重试」时
+   * 不必等完退避时间，马上重连。
+   */
+  function reconnectNow() {
+    if (closedByUser) return
+    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return
+    if (retryTimer) clearTimeout(retryTimer)
+    retryCount = 0
+    connect()
+  }
+  const onVisible = () => document.visibilityState === 'visible' && reconnectNow()
+  window.addEventListener('online', reconnectNow)
+  window.addEventListener(WS_RECONNECT_EVENT, reconnectNow)
+  document.addEventListener('visibilitychange', onVisible)
+
   connect()
 
   return {
     close: () => {
       closedByUser = true
+      window.removeEventListener('online', reconnectNow)
+      window.removeEventListener(WS_RECONNECT_EVENT, reconnectNow)
+      document.removeEventListener('visibilitychange', onVisible)
       if (retryTimer) clearTimeout(retryTimer)
       if (ws) {
         try {

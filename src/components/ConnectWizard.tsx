@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLeaving } from './presenceContext'
+import { useBackClose } from '@/hooks/useBackClose'
 import { useServerStore, normalizeBaseUrl } from '@/stores/serverStore'
 import { useTestConnection } from '@/hooks/useTestConnection'
 import { useUiStore } from '@/stores/uiStore'
@@ -15,6 +16,7 @@ interface ConnectWizardProps {
  */
 export default function ConnectWizard({ onClose }: ConnectWizardProps) {
   const leaving = useLeaving()
+  useBackClose(!leaving, onClose)
   const { config, setConfig, demoMode, setDemoMode } = useServerStore()
   const { test, testing } = useTestConnection()
   const pushToast = useUiStore((s) => s.pushToast)

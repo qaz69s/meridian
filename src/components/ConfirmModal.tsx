@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom'
 import { useEffect, type ReactNode } from 'react'
 import { useLeaving } from './presenceContext'
+import { useBackClose } from '@/hooks/useBackClose'
 
 interface ConfirmModalProps {
   title: string
@@ -27,6 +28,7 @@ export default function ConfirmModal({
   children,
 }: ConfirmModalProps) {
   const leaving = useLeaving()
+  useBackClose(!leaving, onCancel)
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onCancel()

@@ -148,3 +148,11 @@
 
 /* 测速图标按钮：测速中旋转发光 */
 .icon-btn.busy svg{ animation: pulseIco 1s ease-in-out infinite; color:var(--dl); }
+
+/* ---------- 断线提示 ---------- */
+.link-banner{ animation: bannerIn .28s var(--ease-out) both; }
+.link-banner.leaving{ animation: bannerOut .2s ease-in both; }
+@keyframes bannerIn{ from{ opacity:0; transform:translate(-50%, -12px); } to{ opacity:1; transform:translate(-50%, 0); } }
+@keyframes bannerOut{ to{ opacity:0; transform:translate(-50%, -12px); } }
+.spin{ animation: spin360 .9s linear infinite; }
+@keyframes spin360{ to{ transform:rotate(360deg); } }

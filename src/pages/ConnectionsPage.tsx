@@ -2,6 +2,7 @@ import { memo, useDeferredValue, useMemo, useState } from 'react'
 import { useConnections } from '@/hooks/useConnections'
 import Presence from '@/components/Presence'
 import { useStableCallback } from '@/hooks/useStableCallback'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useServerStore } from '@/stores/serverStore'
 import { useUiStore } from '@/stores/uiStore'
 import { Api, ApiError } from '@/api/client'
@@ -26,6 +27,7 @@ export default function ConnectionsPage() {
   const [closingAll, setClosingAll] = useState(false)
   const [closingIds, setClosingIds] = useState<Set<string>>(new Set())
   const [localClosed, setLocalClosed] = useState<Set<string>>(new Set())
+  const isMobile = useMediaQuery('(max-width: 900px)')
 
   const filtered = useMemo(() => {
     const kw = deferredKeyword.trim().toLowerCase()
@@ -106,6 +108,18 @@ export default function ConnectionsPage() {
             <Search size={32} />
             <div>{connections.length === 0 ? '暂无活动连接' : '没有匹配的连接'}</div>
           </div>
+        ) : isMobile ? (
+          <div className="conn-list">
+            {filtered.map((c) => (
+              <ConnectionCard
+                key={c.id}
+                conn={c}
+                rate={rates.get(c.id)}
+                closing={closingIds.has(c.id)}
+                onClose={closeOne}
+              />
+            ))}
+          </div>
         ) : (
           <div className="scroll-x">
             <table className="conn-table">
@@ -178,7 +192,7 @@ const ConnectionRow = memo(function ConnectionRow({
       <td title={str(conn.rulePayload)}>{str(conn.rule, '--')}</td>
       <td>
         <span className="chain-chip">
-          {chains.length === 0 ? <span>--</span> : chains.map((c, i) => <span key={i}>{c}</span>)}
+          {chains.length === 0 ? <span>--</span> : [...chains].reverse().map((c, i) => <span key={i}>{c}</span>)}
         </span>
       </td>
       <td>
@@ -196,5 +210,61 @@ const ConnectionRow = memo(function ConnectionRow({
         </button>
       </td>
     </tr>
+  )
+})
+
+/** 手机端：卡片式连接条目，主机名一行、规则 → 出站一行、速率与流量一行 */
+const ConnectionCard = memo(function ConnectionCard({
+  conn,
+  rate,
+  closing,
+  onClose,
+}: {
+  conn: ConnectionItem
+  rate?: { up: number; down: number }
+  closing: boolean
+  onClose: (id: string) => void
+}) {
+  const meta = obj(conn.metadata)
+  const host = str(meta.host) || str(meta.destinationIP) || '--'
+  const port = str(meta.destinationPort)
+  const process = str(meta.process)
+  const chains = arr<string>(conn.chains)
+  // mihomo 的 chains 从出站节点到代理组倒序排列，第一个就是最终出站
+  const outbound = chains[0] ?? '--'
+  const down = formatRate(rate?.down ?? 0)
+  const up = formatRate(rate?.up ?? 0)
+  const total = (Number(conn.download) || 0) + (Number(conn.upload) || 0)
+  return (
+    <div className="conn-card">
+      <div className="conn-main">
+        <div className="conn-host" title={`${host}${port ? ':' + port : ''}`}>
+          {host}
+          {port && <small>:{port}</small>}
+        </div>
+        <div className="conn-route">
+          <span className="rule" title={str(conn.rulePayload)}>
+            {str(conn.rule, '--')}
+          </span>
+          <span className="out">→ {outbound}</span>
+        </div>
+        <div className="conn-meta">
+          <span className="down">
+            ↓{down.value}
+            {down.unit}
+          </span>
+          <span className="up">
+            ↑{up.value}
+            {up.unit}
+          </span>
+          <span>共 {formatBytes(total)}</span>
+          <span>{formatTime(conn.start)}</span>
+          {process && <span>{process}</span>}
+        </div>
+      </div>
+      <button type="button" className="close-btn tap" aria-label="关闭连接" onClick={() => onClose(conn.id)} disabled={closing}>
+        <X size={14} />
+      </button>
+    </div>
   )
 })

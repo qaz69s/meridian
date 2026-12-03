@@ -17,7 +17,12 @@ export interface Rate {
   down: number
 }
 
+export type LinkStatus = 'idle' | 'connecting' | 'open' | 'down'
+
 interface LiveState {
+  /** 实时通道状态（以 /traffic 为准）；down 表示曾连上后断开、正在重连 */
+  link: LinkStatus
+  setLink: (link: LinkStatus) => void
   traffic: Rate[]
   connections: ConnectionItem[]
   downloadTotal: number
@@ -45,6 +50,8 @@ let prevConnAt = 0
 const EMPTY_RATES = new Map<string, Rate>()
 
 export const useLiveStore = create<LiveState>((set) => ({
+  link: 'idle',
+  setLink: (link) => set({ link }),
   traffic: [],
   connections: [],
   downloadTotal: 0,
