@@ -1,7 +1,7 @@
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { useThemeStore, watchSystemTheme } from '@/stores/themeStore'
+import { watchSystemTheme } from '@/stores/themeStore'
 import { useServerStore } from '@/stores/serverStore'
 import { createQueryClient } from '@/api/queryClient'
 import AppLayout from '@/components/AppLayout'
@@ -15,7 +15,6 @@ import { pages, preloadAllPages } from '@/pages/routes'
 const queryClient = createQueryClient()
 
 export default function App() {
-  const effective = useThemeStore((s) => s.effective)
   const hasConfigured = useServerStore((s) => s.hasConfigured)
   const [wizardOpen, setWizardOpen] = useState(!hasConfigured)
 
@@ -26,21 +25,13 @@ export default function App() {
     if (!hasConfigured) setWizardOpen(true)
   }, [hasConfigured])
 
-  const themeClass = useMemo(() => (effective === 'dark' ? 'theme-dark' : 'theme-light'), [effective])
-
-  useEffect(() => {
-    document.documentElement.classList.remove('theme-light', 'theme-dark')
-    document.documentElement.classList.add(themeClass)
-    document.documentElement.style.colorScheme = effective
-    // 同步移动端浏览器地址栏/状态栏颜色
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', effective === 'dark' ? '#0c0e13' : '#eef3fb')
-  }, [themeClass, effective])
+  // 主题类名由 themeStore 同步写到 <html> 上（见 applyThemeToDom），不再用 effect 延后设置
 
   return (
     <QueryClientProvider client={queryClient}>
       <LiveDataBridge />
       <HashRouter>
-        <div className={themeClass}>
+        <div className="app-root">
           <div className="app-bg" aria-hidden="true">
             <i className="s1" />
             <i className="s2" />

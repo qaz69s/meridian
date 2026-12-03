@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfigsQuery, useProxiesQuery, useSelectProxy, useVersionQuery } from '@/hooks/useMihomoQueries'
 import { useTween } from '@/hooks/useTween'
+import Select from '@/components/Select'
 import { useServerStore } from '@/stores/serverStore'
 import { useUiStore } from '@/stores/uiStore'
 import { TRAFFIC_HISTORY_LEN, useTraffic } from '@/hooks/useTraffic'
@@ -143,18 +144,13 @@ export default function DashboardPage() {
           </div>
           <span className="sp" />
           <div className="field ctl-body ctl-select">
-            <select
+            <Select
               value={pendingGlobal}
-              onChange={(e) => setPendingGlobal(e.target.value)}
+              onChange={setPendingGlobal}
+              options={globalOptions.map((name) => ({ value: name, label: name }))}
+              placeholder="（暂无可选节点）"
               aria-label="全局出站节点"
-            >
-              {globalOptions.length === 0 && <option value="">（暂无可选节点）</option>}
-              {globalOptions.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
+            />
           </div>
           <ApplyButton dirty={globalDirty} pending={applyingGlobal} onClick={applyGlobal} />
         </div>

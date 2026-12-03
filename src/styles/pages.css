@@ -36,10 +36,31 @@
 
 /* ---------- 路由页 ---------- */
 .group-card{ margin-bottom:14px; }
-.group-head{ display:flex; align-items:center; gap:10px; padding:16px 20px 6px; flex-wrap:wrap; }
+.group-card{ overflow:hidden; }
+.group-head{ display:flex; align-items:center; gap:8px; padding:8px 12px 8px 6px; }
+.group-toggle{
+  flex:1; min-width:0; display:flex; align-items:center; gap:8px; text-align:left;
+  padding:8px 8px 8px 10px; border-radius:18px; min-height:52px;
+}
+.group-toggle:focus-visible{ outline:2px solid var(--dl); outline-offset:-2px; }
+.g-main{ display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; }
+.g-line{ display:flex; align-items:center; gap:8px; min-width:0; }
+.g-line .gname{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gcount{ font-size:11.5px; color:var(--mute); font-variant-numeric:tabular-nums; }
+.gcount::after{ content:' 个'; }
+.g-now{ display:flex; align-items:center; gap:8px; min-width:0; font-size:12.5px; color:var(--mute); }
+.g-now-name{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.g-now .badge{ padding:1px 7px; font-size:11px; }
+.icon-btn{
+  flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+  background:var(--btn); color:var(--ink);
+}
+.icon-btn:hover:not(:disabled){ background:var(--btn-hover); }
+.icon-btn:disabled{ cursor:default; }
+.group-body-inner > .node-grid{ padding:2px 18px 18px; }
 .group-head .gname{ font-weight:800; font-size:15.5px; }
 .group-head .gtype{ font-size:11.5px; color:var(--mute); background:var(--btn); padding:2px 8px; border-radius:7px; }
-.group-body{ padding:10px 16px 16px; }
+.group-body{ padding:0; }
 
 .rule-table{ width:100%; border-collapse:collapse; font-size:12.8px; min-width:600px; }
 .rule-table th{ text-align:left; color:var(--mute); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
@@ -67,7 +88,8 @@
 .ctl-row .ctl-title b{ font-size:17px; font-weight:800; }
 .ctl-row .ctl-hint{ font-size:12px; font-weight:500; color:var(--mute); }
 .ctl-row .ctl-select{ min-width:180px; }
-.ctl-row.inactive .ctl-body{ opacity:.6; }
+.ctl-row.inactive .xselect-btn{ opacity:.6; }
+.ctl-row.inactive .xselect.open .xselect-btn{ opacity:1; }
 @media (max-width:480px){
   /* 窄屏：标题与「应用」同一行，控件整行铺满在下方 */
   .ctl-row .sp{ display:none; }
@@ -81,8 +103,39 @@
 @media (max-width:480px){
   .node-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
   .node-chip{ padding:10px 12px; gap:4px; min-height:0; border-radius:14px; }
-  .group-head{ padding:14px 14px 4px; }
-  .group-body{ padding:8px 10px 12px; }
+  .group-head{ padding:6px 10px 6px 4px; }
+  .group-body-inner > .node-grid{ padding:2px 12px 14px; }
+  .group-body{ padding:0; }
 }
 
 .load-more{ display:flex; justify-content:center; padding:14px; }
+
+/* ---------- 自定义下拉框 ---------- */
+.xselect{ position:relative; min-width:0; }
+.xselect-btn{
+  width:100%; display:flex; align-items:center; gap:8px; justify-content:space-between;
+  min-height:40px; padding:0 12px 0 14px; border-radius:12px;
+  background:var(--input-bg); border:1px solid var(--line); color:var(--ink); font-weight:500;
+}
+.xselect-btn:focus-visible, .xselect.open .xselect-btn{ border-color:var(--dl); outline:none; }
+.xselect-btn:disabled{ color:var(--mute); cursor:default; }
+.xselect-val{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.xselect-chev{ flex:none; color:var(--mute); }
+.xselect-pop{
+  position:absolute; z-index:40; top:calc(100% + 6px); left:0; right:0; min-width:180px;
+  background:var(--card-solid); border:1px solid var(--line); border-radius:14px; padding:6px;
+  box-shadow:0 12px 32px rgba(15,30,60,.16);
+}
+.theme-dark .xselect-pop{ box-shadow:0 14px 36px rgba(0,0,0,.5); }
+.xselect-options{ display:flex; flex-direction:column; gap:2px; max-height:320px; overflow:auto; overscroll-behavior:contain; }
+.xselect-options button{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left;
+  padding:10px 12px; border-radius:10px; min-height:40px; transition: background .12s;
+}
+.xselect-options button:hover{ background:var(--btn); }
+.xselect-options button.on{ color:var(--dl); font-weight:600; background:var(--navon); }
+.sheet .xselect-options{ max-height:min(60vh, 460px); }
+.sheet .xselect-options button{ min-height:48px; font-size:15px; }
+.sheet-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.sheet-head h2{ margin:0; }
+.card:has(.xselect.open){ z-index:30; }

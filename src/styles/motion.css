@@ -24,17 +24,7 @@
 @keyframes pageIn{ from{ opacity:0; } to{ opacity:1; } }
 @keyframes riseIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
 
-/* ---------- 背景色块缓慢漂移（60s 一个来回，几乎察觉不到但让画面“活”起来） ---------- */
-.app-bg i{ will-change:transform; }
-.app-bg .s1{ animation: drift1 60s ease-in-out infinite alternate; }
-.app-bg .s2{ animation: drift2 72s ease-in-out infinite alternate; }
-.app-bg .s3{ animation: drift3 80s ease-in-out infinite alternate; }
-.app-bg .s4{ animation: drift4 66s ease-in-out infinite alternate; }
-@keyframes drift1{ to{ transform:translate(-4%, 6%) scale(1.06); } }
-@keyframes drift2{ to{ transform:translate(5%, -4%) scale(1.04); } }
-@keyframes drift3{ from{ transform:rotate(38deg); } to{ transform:rotate(38deg) translateX(-8%); } }
-@keyframes drift4{ to{ transform:translate(-6%, -5%) scale(1.1); } }
-.app-bg .s3{ transform:rotate(38deg); }
+/* 背景色块保持静止：卡片带 backdrop-filter，背后一动就要每帧重算模糊，手机上会明显掉帧 */
 
 /* ---------- 卡片：桌面端悬停轻微浮起 ---------- */
 .card, .stat-card{ transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), background .3s, border-color .3s; }
@@ -136,5 +126,25 @@
 .brand .logo .logo-node{ animation: nodeGlow 3.2s ease-in-out infinite; transform-origin:40.1px 23.9px; }
 @keyframes nodeGlow{ 50%{ transform:scale(1.18); } }
 
-/* 长列表：屏幕外的组卡片跳过渲染，滚动更顺 */
-.group-card{ content-visibility:auto; contain-intrinsic-size: auto 320px; }
+/* ---------- 主题切换期间冻结所有过渡 ---------- */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after{ transition:none !important; }
+
+/* ---------- 代理组折叠 ---------- */
+.group-body{ display:grid; grid-template-rows:0fr; transition: grid-template-rows .32s var(--ease-out); }
+.group-card.open .group-body{ grid-template-rows:1fr; }
+.group-body-inner{ min-height:0; overflow:hidden; }
+.group-body-inner > .node-grid{ opacity:0; transform:translateY(-6px); transition: opacity .2s ease, transform .3s var(--ease-out); }
+.group-card.open .group-body-inner > .node-grid{ opacity:1; transform:none; transition-delay:.05s; }
+.g-chev{ flex:none; color:var(--mute); transform:rotate(-90deg); transition: transform .28s var(--ease-out); }
+.group-card.open .g-chev{ transform:none; }
+
+/* ---------- 下拉框 ---------- */
+.xselect-chev{ transition: transform .25s var(--ease-out); }
+.xselect.open .xselect-chev{ transform:rotate(180deg); }
+.xselect-pop{ animation: popIn .16s var(--ease-out) both; transform-origin:top center; }
+.xselect-pop.leaving{ animation: popOutUp .14s ease-in both; }
+@keyframes popIn{ from{ opacity:0; transform:translateY(-4px) scale(.98); } to{ opacity:1; transform:none; } }
+@keyframes popOutUp{ to{ opacity:0; transform:translateY(-4px) scale(.98); } }
+
+/* 测速图标按钮：测速中旋转发光 */
+.icon-btn.busy svg{ animation: pulseIco 1s ease-in-out infinite; color:var(--dl); }

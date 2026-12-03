@@ -12,7 +12,7 @@ import DelayBadge from '@/components/DelayBadge'
 import { formatTime } from '@/utils/format'
 import { arr, num, obj, str } from '@/utils/safe'
 import type { ProxyItem } from '@/types/mihomo'
-import { RefreshCw, Zap } from '@/components/icons'
+import { ChevronDown, RefreshCw, Zap } from '@/components/icons'
 
 type Tab = 'groups' | 'providers'
 const TABS: { value: Tab; label: string }[] = [
@@ -63,6 +63,25 @@ function ProxyGroupsPanel() {
   )
 
   const kw = deferredKeyword.trim().toLowerCase()
+
+  // 代理组默认收起；展开状态记在本地，下次打开保持
+  const [expanded, setExpanded] = useState<Set<string>>(loadExpanded)
+  // 展开过的组保留节点 DOM，收起时才能播放收起动画
+  const [everOpened, setEverOpened] = useState<Set<string>>(() => new Set(expanded))
+  const toggleGroup = useCallback((group: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev)
+      if (next.has(group)) next.delete(group)
+      else next.add(group)
+      saveExpanded(next)
+      return next
+    })
+    setEverOpened((prev) => (prev.has(group) ? prev : new Set(prev).add(group)))
+  }, [])
+  const lastDelayOf = (name: string) => {
+    const history = arr<{ delay?: number }>(proxiesMap[name]?.history)
+    return history.length > 0 ? history[history.length - 1]?.delay : undefined
+  }
 
   const selectNode = useStableCallback(async (group: string, name: string) => {
     if (proxiesMap[group]?.now === name) return
@@ -136,24 +155,53 @@ function ProxyGroupsPanel() {
           kw ? n.toLowerCase().includes(kw) || group.toLowerCase().includes(kw) : true
         )
         if (kw && !group.toLowerCase().includes(kw) && nodeNames.length === 0) return null
+        // 搜索时自动展开命中的组；否则按用户记住的展开状态
+        const open = kw ? true : expanded.has(group)
+        const mounted = open || everOpened.has(group)
         return (
-          <div className={`card group-card${testingGroup === group ? ' testing' : ''}`} key={group}>
+          <div
+            className={`card group-card${testingGroup === group ? ' testing' : ''}${open ? ' open' : ''}`}
+            key={group}
+          >
             <div className="group-head">
-              <span className="gname">{group}</span>
-              <span className="gtype">{str(g.type, '--')}</span>
-              <span className="hint">当前：{str(g.now, '--')}</span>
-              <span className="sp" />
               <button
                 type="button"
-                className="pill-btn tap"
+                className="group-toggle"
+                aria-expanded={open}
+                onClick={() => toggleGroup(group)}
+              >
+                <ChevronDown size={18} className="g-chev" />
+                <span className="g-main">
+                  <span className="g-line">
+                    <span className="gname">{group}</span>
+                    <span className="gtype">{str(g.type, '--')}</span>
+                    <span className="gcount">{arr<string>(g.all).length}</span>
+                  </span>
+                  <span className="g-now">
+                    <span className="g-now-name">{str(g.now, '--')}</span>
+                    {g.now && (
+                      <DelayBadge
+                        delay={delayBucket[g.now]?.d ?? lastDelayOf(g.now)}
+                        testing={testingGroup === group || testingNode === g.now}
+                      />
+                    )}
+                  </span>
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`icon-btn tap${testingGroup === group ? ' busy' : ''}`}
                 onClick={() => testGroup(group)}
                 disabled={testingGroup === group}
+                aria-label={`整组测速 ${group}`}
+                title="整组测速"
               >
-                <Zap size={14} style={{ marginRight: 4 }} className={testingGroup === group ? 'spin-pulse' : undefined} />
-                {testingGroup === group ? '测速中…' : '整组测速'}
+                <Zap size={16} />
               </button>
             </div>
-            <div className="group-body">
+            <div className="group-body" aria-hidden={!open}>
+              <div className="group-body-inner">
+              {mounted && (
               <div className="node-grid">
                 {(kw ? nodeNames : arr<string>(g.all)).map((name) => {
                   const history = arr<{ time?: string; delay?: number }>(proxiesMap[name]?.history)
@@ -172,6 +220,8 @@ function ProxyGroupsPanel() {
                   )
                 })}
               </div>
+              )}
+              </div>
             </div>
           </div>
         )
@@ -182,6 +232,25 @@ function ProxyGroupsPanel() {
       )}
     </>
   )
+}
+
+const EXPANDED_KEY = 'mihomo-panel:expanded-groups'
+
+function loadExpanded(): Set<string> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXPANDED_KEY) ?? '[]')
+    return new Set(Array.isArray(raw) ? raw.filter((x) => typeof x === 'string') : [])
+  } catch {
+    return new Set()
+  }
+}
+
+function saveExpanded(set: Set<string>) {
+  try {
+    localStorage.setItem(EXPANDED_KEY, JSON.stringify([...set]))
+  } catch {
+    /* ignore */
+  }
 }
 
 /** 节点卡片：memo 化，测速/切换只重绘受影响的那几张，而不是整组几十上百张 */

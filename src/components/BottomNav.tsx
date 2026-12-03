@@ -63,8 +63,8 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
     >
       <div className="modal-box sheet" role="menu" aria-label="更多导航">
         <div className="sheet-grip" aria-hidden="true" />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-          <h2 style={{ margin: 0 }}>更多</h2>
+        <div className="sheet-head">
+          <h2>更多</h2>
           <button type="button" className="tap" aria-label="关闭" onClick={onClose}>
             <X size={18} />
           </button>

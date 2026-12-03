@@ -32,7 +32,8 @@ export function delayLevel(delay: number | undefined | null): 'fast' | 'mid' | '
 }
 
 export function formatDelay(delay: number | undefined | null): string {
-  if (delay == null || !Number.isFinite(delay) || delay <= 0) return '超时'
+  if (delay == null || !Number.isFinite(delay)) return '--'
+  if (delay <= 0) return '超时'
   return `${Math.round(delay)} ms`
 }
 

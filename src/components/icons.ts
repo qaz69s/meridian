@@ -4,6 +4,7 @@
 export {
   Activity,
   AlertTriangle,
+  Check,
   CheckCircle2,
   ChevronDown,
   Database,

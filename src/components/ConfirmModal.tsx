@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { useEffect, type ReactNode } from 'react'
 import { useLeaving } from './presenceContext'
 
@@ -34,7 +35,7 @@ export default function ConfirmModal({
     return () => window.removeEventListener('keydown', onKey)
   }, [onCancel])
 
-  return (
+  return createPortal(
     <div className={`modal-mask${leaving ? ' leaving' : ''}`} onMouseDown={(e) => e.target === e.currentTarget && onCancel()}>
       <div className="modal-box" role="dialog" aria-modal="true" aria-label={title}>
         <h2>{title}</h2>
@@ -54,6 +55,7 @@ export default function ConfirmModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

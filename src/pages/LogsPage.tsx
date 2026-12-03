@@ -1,5 +1,6 @@
 import { memo, useDeferredValue, useMemo, useState } from 'react'
 import { useLogs } from '@/hooks/useLogs'
+import Select from '@/components/Select'
 import SearchBox from '@/components/SearchBox'
 import { formatTime } from '@/utils/format'
 import { str } from '@/utils/safe'
@@ -49,13 +50,7 @@ export default function LogsPage() {
       <div className="observe-toolbar">
         <SearchBox value={keyword} onChange={setKeyword} placeholder="搜索日志内容…" />
         <div className="field" style={{ minWidth: 110 }}>
-          <select value={level} onChange={(e) => setLevel(e.target.value)} aria-label="日志级别">
-            {LOG_LEVELS.map((l) => (
-              <option key={l.value} value={l.value}>
-                {l.label}
-              </option>
-            ))}
-          </select>
+          <Select value={level} onChange={setLevel} options={LOG_LEVELS} aria-label="日志级别" />
         </div>
         <button type="button" className="pill-btn tap" onClick={() => setPaused(!paused)}>
           {paused ? <Play size={14} style={{ marginRight: 4 }} /> : <Pause size={14} style={{ marginRight: 4 }} />}
